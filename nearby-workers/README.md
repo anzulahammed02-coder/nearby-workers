@@ -2,7 +2,7 @@
 
 A Django web app that connects **clients** (work providers) with skilled **workers** near them — electricians, painters, masons, plumbers and more. Clients search by trade, area and budget and send work requests; workers accept or reject; both sides review each other afterwards; an **admin** moderates everything.
 
-![Home](docs/screenshots/rebuilt/home.png)
+![Home](docs/screenshots/home.png)
 
 ## Features
 
@@ -16,7 +16,7 @@ A Django web app that connects **clients** (work providers) with skilled **worke
 
 | Worker search | Worker dashboard |
 |---|---|
-| ![](docs/screenshots/rebuilt/client-find-workers.png) | ![](docs/screenshots/rebuilt/worker-dashboard.png) |
+| ![](docs/screenshots/client-find-workers.png) | ![](docs/screenshots/worker-dashboard.png) |
 
 ## Run it locally
 
