@@ -1,0 +1,24 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; My jobs{% endblock %}
+{% block content %}
+<section class="container section two-col">
+  <div>
+    <h1 class="section-title left">My job posts</h1>
+    {% for w in works %}
+      <div class="card note">
+        <h3>{{ w.subject }} <span class="badge badge-{{ w.status }}">{{ w.get_status_display }}</span></h3>
+        <p>{{ w.details }}</p>
+        <p class="muted">{{ w.designation }} &middot; {{ w.no_of_hiring }} needed &middot; {{ w.location }}</p>
+        {% if w.status == "open" %}<form method="post" action="{% url 'workforceweb:client_work_close' w.pk %}">{% csrf_token %}<button class="btn btn-small btn-yellow">Close job</button></form>{% endif %}
+      </div>
+    {% empty %}<p class="muted">You haven't posted any jobs yet.</p>{% endfor %}
+  </div>
+  <aside>
+    <h2 class="sub first">Post a job</h2>
+    <form method="post" class="card form-card" novalidate>
+      {% csrf_token %}{% include "workforceweb/_form.html" %}
+      <div class="btn-row"><button class="btn btn-navy" type="submit">Post job</button></div>
+    </form>
+  </aside>
+</section>
+{% endblock %}

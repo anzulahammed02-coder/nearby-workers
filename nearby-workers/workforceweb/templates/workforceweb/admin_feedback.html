@@ -1,0 +1,12 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Feedback{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="section-title left">User feedback</h1>
+  {% for f in page %}
+    <div class="card note"><p>{{ f.feedback }}</p>
+    <small class="muted">{{ f.user.first_name|default:f.user.username }} &middot; {{ f.created_at|date:"d M Y, H:i" }}</small></div>
+  {% empty %}<p class="muted">No feedback yet.</p>{% endfor %}
+  {% include "workforceweb/_pagination.html" %}
+</section>
+{% endblock %}

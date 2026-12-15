@@ -1,0 +1,7 @@
+Django>=5.0,<5.3
+whitenoise>=6.6
+dj-database-url>=2.1
+gunicorn>=22.0
+Pillow>=10.0
+# Optional: only needed if you point DATABASE_URL at MySQL (the original project's database)
+# mysqlclient>=2.2

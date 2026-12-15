@@ -1,0 +1,31 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Find workers{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="section-title left">Find workers near you</h1>
+  <form method="get" class="filters card">
+    <input type="text" name="q" value="{{ filters.q }}" placeholder="Trade or name (e.g. electrician)">
+    <input type="text" name="location" value="{{ filters.location }}" placeholder="Area / town">
+    <input type="number" name="max_wage" min="1" step="1" value="{{ filters.max_wage }}" placeholder="Max ₹/hour">
+    <select name="sort">
+      <option value="rating" {% if filters.sort == "rating" %}selected{% endif %}>Best rated</option>
+      <option value="wage" {% if filters.sort == "wage" %}selected{% endif %}>Lowest wage</option>
+      <option value="experience" {% if filters.sort == "experience" %}selected{% endif %}>Most experienced</option>
+    </select>
+    <button class="btn btn-navy" type="submit">Search</button>
+  </form>
+  <div class="grid-3">
+    {% for w in page %}
+    <div class="card worker-card">
+      <h3>{{ w.name }}</h3>
+      <p class="trade">{{ w.designation }}</p>
+      <p class="muted">{{ w.location }}</p>
+      <p>₹{{ w.wage_per_hour|floatformat:"-2" }}/hr &middot; {{ w.years_of_experience }} yr exp.</p>
+      <p>{% include "workforceweb/_stars.html" with value=w.avg_rating %} <small class="muted">({{ w.review_count }})</small></p>
+      <a class="btn btn-small btn-navy" href="{% url 'workforceweb:client_worker_detail' w.pk %}">View &amp; request</a>
+    </div>
+    {% empty %}<p class="muted">No workers match your search. Try a broader area or trade.</p>{% endfor %}
+  </div>
+  {% include "workforceweb/_pagination.html" %}
+</section>
+{% endblock %}

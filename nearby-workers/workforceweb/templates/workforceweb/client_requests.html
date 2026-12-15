@@ -1,0 +1,21 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; My requests{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="section-title left">My work requests</h1>
+  <div class="chips">
+    <a href="?" class="{% if not status %}on{% endif %}">All</a>
+    {% for value, label in statuses %}<a href="?status={{ value }}" class="{% if status == value %}on{% endif %}">{{ label }}</a>{% endfor %}
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Worker</th><th>Trade</th><th>Date</th><th>Hours</th><th>Wage</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>{% for r in page %}
+      <tr><td>{{ r.worker.name }}<br><small class="muted">{{ r.worker.contact_no }}</small></td><td>{{ r.designation }}</td>
+      <td>{{ r.request_date|date:"d M Y" }}</td><td>{{ r.hours }}</td><td>₹{{ r.total_wage|floatformat:"-2" }}</td>
+      <td>{{ r.work_location }}</td><td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+      <td class="actions">{% include "workforceweb/_request_row_actions.html" with side="client" %}</td></tr>
+    {% empty %}<tr><td colspan="8" class="muted">Nothing here.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "workforceweb/_pagination.html" %}
+</section>
+{% endblock %}
