@@ -1,0 +1,35 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; {{ title }}{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="auth-card">
+    <div class="auth-head">
+      <p class="eyebrow">Get In Touch &amp; Find your Job</p>
+      <h1>LOGIN / REGISTER</h1>
+    </div>
+    <div class="auth-grid" data-active="{{ active }}">
+      <div class="auth-pane login-pane" id="login">
+        <h2><a href="#login">Login</a></h2>
+        <form method="post" novalidate>
+          {% csrf_token %}<input type="hidden" name="action" value="login">
+          {% include "workforceweb/_form.html" with form=login_form %}
+          <div class="btn-row">
+            <button class="btn btn-yellow" type="submit">Login</button>
+            <button class="btn btn-yellow" type="reset">Reset</button>
+          </div>
+        </form>
+      </div>
+      <div class="auth-pane register-pane" id="register">
+        <h2><a href="#register">Register</a></h2>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}<input type="hidden" name="action" value="register">
+          {% include "workforceweb/_form.html" with form=reg_form %}
+          <div class="btn-row">
+            <button class="btn btn-navy" type="submit">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

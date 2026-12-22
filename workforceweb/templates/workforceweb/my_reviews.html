@@ -1,0 +1,17 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Reviews{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="section-title left">Reviews</h1>
+  <h2 class="sub">About me {% if average %}<small>&middot; average {% include "workforceweb/_stars.html" with value=average %}</small>{% endif %}</h2>
+  {% for r in received %}
+    <div class="card note"><p class="stars">{{ r.rating }} ★</p><p>{{ r.review }}</p>
+    <small class="muted">by {{ r.author.first_name|default:r.author.username }} &middot; {{ r.review_date|date:"d M Y" }}</small></div>
+  {% empty %}<p class="muted">No reviews about you yet.</p>{% endfor %}
+  <h2 class="sub">Written by me</h2>
+  {% for r in written %}
+    <div class="card note"><p class="stars">{{ r.rating }} ★</p><p>{{ r.review }}</p>
+    <small class="muted">about {{ r.about.first_name|default:r.about.username }} &middot; {{ r.review_date|date:"d M Y" }}</small></div>
+  {% empty %}<p class="muted">You haven't written any reviews. Reviews open once a job is completed.</p>{% endfor %}
+</section>
+{% endblock %}

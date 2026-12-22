@@ -1,0 +1,22 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Review analysis{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="section-title left">Review analysis</h1>
+  <h2 class="sub first">Top rated workers</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Average</th><th>Reviews</th></tr></thead>
+    <tbody>{% for w in ranking %}<tr><td>{{ forloop.counter }}</td><td>{{ w.name }}</td><td>{{ w.designation }}</td>
+    <td>{% include "workforceweb/_stars.html" with value=w.avg_rating %}</td><td>{{ w.review_count }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="muted">No reviews yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <h2 class="sub">All reviews</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>By</th><th>About</th><th>Rating</th><th>Review</th></tr></thead>
+    <tbody>{% for r in page %}<tr><td>{{ r.review_date|date:"d M Y" }}</td><td>{{ r.author.first_name|default:r.author.username }}</td>
+    <td>{{ r.about.first_name|default:r.about.username }}</td><td class="stars">{{ r.rating }} ★</td><td>{{ r.review }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="muted">Nothing yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "workforceweb/_pagination.html" %}
+</section>
+{% endblock %}

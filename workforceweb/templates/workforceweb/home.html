@@ -1,0 +1,49 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}Near BY{% endblock %}
+{% block content %}
+<section class="slider" id="slider" aria-roledescription="carousel">
+  <div class="slide s1 active"><div><p>Get in touch</p><h2>Find your work</h2></div></div>
+  <div class="slide s2"><div><p>We Are Professional</p><h2>For Your Dream Work</h2></div></div>
+  <div class="slide s3"><div><p>Skilled people, close to you</p><h2>Hire Workers Nearby</h2></div></div>
+  <button class="arrow prev" aria-label="Previous slide">&#10094;</button>
+  <button class="arrow next" aria-label="Next slide">&#10095;</button>
+  <div class="dots"></div>
+</section>
+
+<section class="container section">
+  <div class="stats">
+    <div><strong>{{ stats.workers }}</strong><span>Workers</span></div>
+    <div><strong>{{ stats.clients }}</strong><span>Clients</span></div>
+    <div><strong>{{ stats.jobs }}</strong><span>Jobs completed</span></div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2 class="section-title">How it works</h2>
+  <div class="grid-3">
+    <div class="card step"><span>1</span><h3>Register</h3><p>Workers list their trade, area and hourly wage. Clients create an account in a minute.</p></div>
+    <div class="card step"><span>2</span><h3>Find &amp; request</h3><p>Search workers by trade, location and budget, then send a work request with the date and hours.</p></div>
+    <div class="card step"><span>3</span><h3>Work &amp; review</h3><p>Workers accept, the job gets done, and both sides leave a review that helps the next person.</p></div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-navy" href="{% url 'workforceweb:client' %}">I need a worker</a>
+    <a class="btn btn-yellow" href="{% url 'workforceweb:worker' %}">I'm looking for work</a>
+  </div>
+</section>
+
+{% if featured %}
+<section class="container section">
+  <h2 class="section-title">Top rated workers</h2>
+  <div class="grid-3">
+    {% for w in featured %}
+    <div class="card worker-card">
+      <h3>{{ w.name }}</h3>
+      <p class="trade">{{ w.designation }}</p>
+      <p class="muted">{{ w.location }} &middot; ₹{{ w.wage_per_hour|floatformat:"-2" }}/hr</p>
+      <p>{% include "workforceweb/_stars.html" with value=w.avg_rating %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

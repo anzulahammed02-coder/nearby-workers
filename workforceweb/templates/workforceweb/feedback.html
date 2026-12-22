@@ -1,0 +1,16 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Feedback{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <h1 class="section-title left">Send feedback</h1>
+  <form method="post" class="card form-card" novalidate>
+    {% csrf_token %}
+    {% include "workforceweb/_form.html" %}
+    <div class="btn-row"><button class="btn btn-navy" type="submit">Submit</button></div>
+  </form>
+  <h2 class="sub">Your previous feedback</h2>
+  {% for f in feedbacks %}
+    <div class="card note"><p>{{ f.feedback }}</p><small class="muted">{{ f.created_at|date:"d M Y, H:i" }}</small></div>
+  {% empty %}<p class="muted">Nothing yet.</p>{% endfor %}
+</section>
+{% endblock %}

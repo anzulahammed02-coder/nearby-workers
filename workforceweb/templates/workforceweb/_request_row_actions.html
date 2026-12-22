@@ -1,0 +1,12 @@
+{# expects: r (WorkRequest), side ('client'|'worker'), reviewed (set of ids) #}
+{% if side == "worker" and r.status == "pending" %}
+  <form method="post" action="{% url 'workforceweb:worker_request_action' r.pk 'accept' %}" class="inline">{% csrf_token %}<button class="btn btn-small btn-navy">Accept</button></form>
+  <form method="post" action="{% url 'workforceweb:worker_request_action' r.pk 'reject' %}" class="inline">{% csrf_token %}<button class="btn btn-small btn-yellow">Reject</button></form>
+{% elif side == "client" and r.status == "pending" %}
+  <form method="post" action="{% url 'workforceweb:client_request_action' r.pk 'cancel' %}" class="inline">{% csrf_token %}<button class="btn btn-small btn-yellow">Cancel</button></form>
+{% elif side == "client" and r.status == "accepted" %}
+  <form method="post" action="{% url 'workforceweb:client_request_action' r.pk 'complete' %}" class="inline">{% csrf_token %}<button class="btn btn-small btn-navy">Mark completed</button></form>
+  <form method="post" action="{% url 'workforceweb:client_request_action' r.pk 'cancel' %}" class="inline">{% csrf_token %}<button class="btn btn-small btn-yellow">Cancel</button></form>
+{% elif r.status == "completed" and r.pk not in reviewed %}
+  <a class="btn btn-small btn-navy" href="{% url 'workforceweb:review_create' r.pk %}">Write review</a>
+{% endif %}

@@ -1,0 +1,21 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Manage clients{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="section-title left">Clients (work providers)</h1>
+  <form method="get" class="filters card"><input type="text" name="q" value="{{ q }}" placeholder="Search name or organisation"><button class="btn btn-navy">Search</button></form>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Organisation</th><th>Contact</th><th>Requests</th><th>Account</th><th>Actions</th></tr></thead>
+    <tbody>{% for c in page %}
+      <tr><td>{{ c.name }}<br><small class="muted">{{ c.user.username }} &middot; {{ c.email }}</small></td><td>{{ c.organization|default:"–" }}</td><td>{{ c.contact_no }}</td><td>{{ c.request_count }}</td>
+      <td>{% if c.user.is_active %}<span class="badge badge-accepted">Active</span>{% else %}<span class="badge badge-cancelled">Deactivated</span>{% endif %}</td>
+      <td class="actions">
+        <a class="btn btn-small btn-navy" href="{% url 'workforceweb:admin_client_edit' c.pk %}">Edit</a>
+        <form method="post" action="{% url 'workforceweb:admin_user_action' 'client' c.pk %}" class="inline">{% csrf_token %}<input type="hidden" name="do" value="toggle"><button class="btn btn-small btn-yellow">{% if c.user.is_active %}Deactivate{% else %}Activate{% endif %}</button></form>
+        <form method="post" action="{% url 'workforceweb:admin_user_action' 'client' c.pk %}" class="inline" data-confirm="Delete {{ c.name }} and all their data?">{% csrf_token %}<input type="hidden" name="do" value="delete"><button class="btn btn-small btn-danger">Delete</button></form>
+      </td></tr>
+    {% empty %}<tr><td colspan="6" class="muted">No clients found.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "workforceweb/_pagination.html" %}
+</section>
+{% endblock %}

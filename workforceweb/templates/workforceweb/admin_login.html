@@ -1,0 +1,12 @@
+{% extends "workforceweb/base.html" %}
+{% block title %}NearBy &ndash; Admin login{% endblock %}
+{% block content %}
+{% include "workforceweb/_page_header.html" with title="Admin login" %}
+<section class="container section">
+  <form method="post" class="admin-login" novalidate>
+    {% csrf_token %}
+    {% include "workforceweb/_form.html" %}
+    <div class="btn-row"><button class="btn btn-navy" type="submit">Login</button></div>
+  </form>
+</section>
+{% endblock %}

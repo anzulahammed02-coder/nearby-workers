@@ -1,0 +1,82 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Near BY{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'workforceweb/css/style.css' %}">
+</head>
+<body>
+<header class="top">
+  <div class="container top-inner">
+    <a class="logo" href="{% url 'workforceweb:home' %}">NearBy</a>
+    <div class="info-row">
+      <div class="info"><strong>Opening Hour</strong><span>{{ SITE_HOURS }}</span></div>
+      <div class="info"><strong>Call Us</strong><span>{{ SITE_PHONE }}</span></div>
+      <div class="info"><strong>Email Us</strong><span>{{ SITE_EMAIL }}</span></div>
+    </div>
+  </div>
+  <div class="container">
+    <nav class="main-nav" aria-label="Main">
+      <a href="{% url 'workforceweb:home' %}" class="{% if request.resolver_match.url_name in 'home,index' %}active{% endif %}">Home</a>
+      <a href="{% url 'workforceweb:admin_login' %}" class="{% if 'admin' in request.resolver_match.url_name %}active{% endif %}">Admin</a>
+      <a href="{% url 'workforceweb:client' %}" class="{% if request.resolver_match.url_name == 'client' %}active{% endif %}">Clients</a>
+      <a href="{% url 'workforceweb:worker' %}" class="{% if request.resolver_match.url_name == 'worker' %}active{% endif %}">Workers</a>
+    </nav>
+  </div>
+</header>
+
+{% if role %}
+<div class="role-bar">
+  <div class="container role-inner">
+    <div class="role-links">
+      {% if role == "admin" %}
+        <a href="{% url 'workforceweb:admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'workforceweb:admin_workers' %}">Workers</a>
+        <a href="{% url 'workforceweb:admin_clients' %}">Clients</a>
+        <a href="{% url 'workforceweb:admin_reviews' %}">Reviews</a>
+        <a href="{% url 'workforceweb:admin_feedback' %}">Feedback</a>
+      {% elif role == "client" %}
+        <a href="{% url 'workforceweb:client_dashboard' %}">Dashboard</a>
+        <a href="{% url 'workforceweb:client_workers' %}">Find workers</a>
+        <a href="{% url 'workforceweb:client_requests' %}">My requests</a>
+        <a href="{% url 'workforceweb:client_works' %}">My jobs</a>
+        <a href="{% url 'workforceweb:my_reviews' %}">Reviews</a>
+        <a href="{% url 'workforceweb:feedback' %}">Feedback</a>
+        <a href="{% url 'workforceweb:client_profile' %}">Profile</a>
+      {% elif role == "worker" %}
+        <a href="{% url 'workforceweb:worker_dashboard' %}">Dashboard</a>
+        <a href="{% url 'workforceweb:worker_jobs' %}">Open jobs</a>
+        <a href="{% url 'workforceweb:my_reviews' %}">Reviews</a>
+        <a href="{% url 'workforceweb:feedback' %}">Feedback</a>
+        <a href="{% url 'workforceweb:worker_profile' %}">Profile</a>
+      {% endif %}
+    </div>
+    <form method="post" action="{% url 'workforceweb:logout' %}" class="logout">
+      {% csrf_token %}
+      <span>{{ user.first_name|default:user.username }}</span>
+      <button type="submit" class="btn btn-small btn-yellow">Log out</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+{% if messages %}
+<div class="container messages" role="status">
+  {% for m in messages %}<div class="msg msg-{{ m.tags }}">{{ m }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {% now "Y" %} NearBy Workers. All rights reserved.</p>
+    <p class="small">Developed by Anzul Ahammed. S / Group 5</p>
+  </div>
+</footer>
+<script src="{% static 'workforceweb/js/main.js' %}"></script>
+</body>
+</html>
